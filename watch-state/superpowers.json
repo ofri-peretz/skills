@@ -1,0 +1,17 @@
+{
+  "skills/brainstorming": "c28d843a67bc069f33eb256f9b2b52029e7feea8",
+  "skills/diagnosing-superpowers": "8b43f4af07dbf01569f0916894dbe3e57c5a7c83",
+  "skills/dispatching-parallel-agents": "15697cb0726c26a66bff737494e8b5266667ba0c",
+  "skills/executing-plans": "5634255b454afcbe4d28d0be14fe3cd323676999",
+  "skills/finishing-a-development-branch": "bc18502178eac4b317ac25466abf3b593e0d2277",
+  "skills/receiving-code-review": "b5e154fc3ec7a6a0b1e710eebacc2168620cc428",
+  "skills/requesting-code-review": "b2a4b3c5b773e5b342afcdeb024e731a63bf063b",
+  "skills/subagent-driven-development": "0df4bd2ca8e026ca062d1a64d3c0ba5e545472e2",
+  "skills/systematic-debugging": "3b1676fa82dd5df1bf484191646c6a80274ff1be",
+  "skills/test-driven-development": "847144cf0824095922c0d4875648b9fa74877e1a",
+  "skills/using-git-worktrees": "20c462d1442c5a98c3574c87536032b6776d1cb9",
+  "skills/using-superpowers": "0e3eda848374d29bb29e8d0584e829e4a72f5ecf",
+  "skills/verification-before-completion": "a4cb0b69aaefeab540947a7f1642bdaad810e37a",
+  "skills/writing-plans": "b4f9294a1913af5a817e8915022a88033b40bc1c",
+  "skills/writing-skills": "eda2a4705143c5deaf6eb2f705bd474e2a6d7640"
+}
