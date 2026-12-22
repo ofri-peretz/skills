@@ -13,6 +13,8 @@
 - Skills listed in `vendor.json` are another author's, byte for byte. To update them:
   `node scripts/vendor.mjs <source> <commit>` and a changeset. To edit or drop one, make it ours
   first, with an eval our version wins.
+- All plugins share one version. `npm run version` applies the changesets on a `chore(release)` branch; a
+  person merges that PR, and `release.yml` then creates the `v<version>` release.
 - A new check needs a broken example in `fixtures/` and a test that sees it fail.
 - This repository is public. Leave out names of private repositories.
 - `.github/workflows/watch.yml` runs `scripts/watch.mjs` daily and files a `watch:<source>` issue for each

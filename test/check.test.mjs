@@ -44,6 +44,7 @@ test('plugin versions that differ from package.json fail', () => {
   const r = run('plugin-version.mjs', '--check', fixture('plugin-version'));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /package.json is 0.2.0, plugin.json 0.1.0/);
+  assert.match(r.stderr, /root package.json is 0.1.0, demo 0.2.0/);
 });
 
 test('a changed skill needs a higher version and a new score, not lower than before', () => {

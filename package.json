@@ -16,7 +16,7 @@
     "eval": "node scripts/eval.mjs",
     "ci:local": "npm run check && npm test",
     "changeset": "changeset",
-    "version": "changeset version && node scripts/plugin-version.mjs",
+    "version": "changeset version && node scripts/plugin-version.mjs && npm install --package-lock-only --ignore-scripts",
     "hook:verify": "npm run ci:local",
     "prepare": "lefthook install || true",
     "hook:provedone": "provedone gate --mode enforce",
