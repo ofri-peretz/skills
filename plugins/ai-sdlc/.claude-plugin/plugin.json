@@ -1,0 +1,11 @@
+{
+  "name": "ai-sdlc",
+  "version": "0.0.0",
+  "description": "Plan, build and review changes through committed files, with a person at the spec and deploy gates.",
+  "author": {
+    "name": "Ofri Peretz",
+    "url": "https://ofriperetz.dev"
+  },
+  "repository": "https://github.com/ofri-peretz/skills",
+  "license": "MIT"
+}

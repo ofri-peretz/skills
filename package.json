@@ -1,0 +1,33 @@
+{
+  "name": "ofri-skills",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "check": "node scripts/check-skills.mjs && node scripts/plugin-version.mjs --check",
+    "test": "node --test",
+    "ci:local": "npm run check && npm test",
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/plugin-version.mjs",
+    "hook:verify": "npm run ci:local",
+    "prepare": "lefthook install || true",
+    "hook:provedone": "provedone gate --mode enforce",
+    "hook:staged": "sh -c 'npm run check'",
+    "hook:test-integrity": "truepass diff --base origin/main"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
+    "lefthook": "^2.3.3",
+    "provedone": "^1.2.0",
+    "truepass": "^1.1.1"
+  }
+}
