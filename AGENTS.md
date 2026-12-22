@@ -5,5 +5,8 @@
 - A skill lives in `plugins/<plugin>/skills/<skill>/`: `SKILL.md` and `CHANGELOG.md`.
 - Changing a skill: raise `metadata.version`, add that version at the top of its `CHANGELOG.md`, and
   add a changeset (`npm run changeset`) for the plugin.
+- Skills listed in `vendor.json` are another author's, byte for byte. To update them:
+  `node scripts/vendor.mjs <source> <commit>` and a changeset. To edit or drop one, make it ours
+  first, with an eval our version wins.
 - A new check needs a broken example in `fixtures/` and a test that sees it fail.
 - This repository is public. Leave out names of private repositories.

@@ -1,0 +1,11 @@
+{
+  "name": "craft",
+  "version": "0.0.0",
+  "description": "Everyday engineering skills: Matt Pocock's set, copied unchanged from github.com/mattpocock/skills.",
+  "author": {
+    "name": "Ofri Peretz",
+    "url": "https://ofriperetz.dev"
+  },
+  "repository": "https://github.com/ofri-peretz/skills",
+  "license": "MIT"
+}
