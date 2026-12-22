@@ -15,3 +15,6 @@
   first, with an eval our version wins.
 - A new check needs a broken example in `fixtures/` and a test that sees it fail.
 - This repository is public. Leave out names of private repositories.
+- `.github/workflows/watch.yml` runs `scripts/watch.mjs` daily and files a `watch:<source>` issue for each
+  change at a source. Taking one: change our skill and run `node scripts/watch.mjs <source> --accept` in the
+  same PR. Not taking it: close the issue.

@@ -1,0 +1,17 @@
+{
+  "templates/checklist-template.md": "9d1e801c3e168869a04ab60c66ca0dae4a77614f",
+  "templates/commands/analyze.md": "2f4a943992d32f6005a403280102c49987198080",
+  "templates/commands/checklist.md": "573c9fe522158658931667c4d272207837b215ff",
+  "templates/commands/clarify.md": "f48d8bd703d7eb3fe4eadf2d3d283ca508e6bb80",
+  "templates/commands/constitution.md": "f2c107a15865344ffb684d33c09cb3de7baf1bea",
+  "templates/commands/converge.md": "f6a44c3e91b3c0100aa4553d498e758b1125b9a5",
+  "templates/commands/implement.md": "f98ba525de1bb29efdb520695a4fd3fa8499bbf6",
+  "templates/commands/plan.md": "d559e517ae59bb3e664b59b528372444baac4626",
+  "templates/commands/specify.md": "2dbad6d63db45d073c55b4831b7ebfb87c786697",
+  "templates/commands/tasks.md": "d2dca80933f6e59b50bb03bae0386d58bb440462",
+  "templates/constitution-template.md": "a4670ff46919b276a4c9663b4ca51830108fcfc0",
+  "templates/plan-template.md": "1209d4846f5d5865c08acd15b2ca27bf1d4b4629",
+  "templates/spec-template.md": "ceb28776215a098e977650ac090c785dcbf53651",
+  "templates/tasks-template.md": "3b2d54675e638c5cbf7384ded5952eece6443b5f",
+  "templates/vscode-settings.json": "388adcec7d869a9ffef61f453b93100f353a4715"
+}
