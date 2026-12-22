@@ -1,0 +1,31 @@
+{
+  "codebase-design": [
+    "23af72b8b41c93b78f2ff088c8375f03c237ec05033aadad3638c1cc84ace5c8",
+    "811ef20158924a89835d6a89a3ef3e819854fdfae6b8a58b65fb1b23fff3f9be"
+  ],
+  "domain-modeling": [
+    "da83305d74c7a8baa3dbcb315a3f2f2248138d7b82636709c60ce5c2d8430c6e",
+    "f126c85a19a5a86a39ba3e9add32ae70984bfff72380e2b6614d6cebc5c5f29b"
+  ],
+  "grill-me": [
+    "cdfbc819abdb3e99690bc817e7d1263b509587a29f59d4224b01d458c3b3b946"
+  ],
+  "grill-with-docs": [
+    "d29bfd4a8d56767f48fe169a7843f0eb13789bea8872b26dd6637fcdba4df080"
+  ],
+  "grilling": [
+    "2e84eec2f9889ad49150c6ac754ea471e0098a7b6c2ca235b23746d977100559",
+    "552f596696fdb636027735b78bbf71e7197161b633536a5df1bc840abb000eea",
+    "6ea085cb9e1844d5f7fcda43785eba2cc6d86a1bffab320b2d72027649a56a77"
+  ],
+  "improve-codebase-architecture": [
+    "c577563a1a762c879863daceffb62dec13272bcef14e33ff300aff31160f74e8"
+  ],
+  "plan": [
+    "9da4e5b07d4c52005482e535f9798e99de95554380ca6cf6fadea4d73bde4924",
+    "b0a7e9363457d5c666cd41a21f711cd613d7880eb7a2ce1dc1ca58fa4ff5c965"
+  ],
+  "tdd": [
+    "b57aec5dc862f539a198fe7664c2e60ddd5001439f200e346f26d1acf4f8a08f"
+  ]
+}

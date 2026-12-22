@@ -14,6 +14,7 @@
     "check": "node scripts/check-skills.mjs && node scripts/plugin-version.mjs --check",
     "test": "node --test",
     "eval": "node scripts/eval.mjs",
+    "sync": "node scripts/sync.mjs",
     "ci:local": "npm run check && npm test",
     "changeset": "changeset",
     "version": "changeset version && node scripts/plugin-version.mjs && npm install --package-lock-only --ignore-scripts",

@@ -20,3 +20,6 @@
 - `.github/workflows/watch.yml` runs `scripts/watch.mjs` daily and files a `watch:<source>` issue for each
   change at a source. Taking one: change our skill and run `node scripts/watch.mjs <source> --accept` in the
   same PR. Not taking it: close the issue.
+- `npm run sync` opens or updates one `chore/skills-sync` PR in each of our repos with the latest release;
+  add repo names to limit it, `-- --check` to list the repos that are behind or stuck. Run it after each
+  release. Whoever runs it owns those PRs until they merge.
