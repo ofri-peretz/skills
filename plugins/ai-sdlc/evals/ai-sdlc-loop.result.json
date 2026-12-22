@@ -1,0 +1,26 @@
+{
+  "skill": "ai-sdlc-loop",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "4b95587784f79d9c63863fc418a1f594f6b4174dc43d492a4ec6ba585df47d10",
+    "cases": "5c9963b7be60dc577b541bbbd338e6a7022f638a1fac9a0c36f50e02b359418a"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.333,
+  "medianTokens": 60603,
+  "runsPerCase": 3,
+  "cases": {
+    "ai-sdlc-loop.loads": {
+      "passRate": 1,
+      "passRateWithout": 0
+    },
+    "ai-sdlc-loop.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "ai-sdlc-loop.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}

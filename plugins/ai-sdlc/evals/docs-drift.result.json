@@ -1,0 +1,22 @@
+{
+  "skill": "docs-drift",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "fb345f01c314c997289167e023ec5e7eede49b3eda402cdb51bebabdb458b876",
+    "cases": "ac9764f496b0b59cbc5af7ec4016c272a24c5c9ffafd873f5fe204c9de01a2ef"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.5,
+  "medianTokens": 26722.5,
+  "runsPerCase": 3,
+  "cases": {
+    "docs-drift.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "docs-drift.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}

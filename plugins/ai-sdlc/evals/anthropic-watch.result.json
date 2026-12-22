@@ -1,0 +1,22 @@
+{
+  "skill": "anthropic-watch",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "e92f1622e41b22c7e37fd938d9cd0091303fb4a46a11147a31e7714466ca8fb0",
+    "cases": "0dfdf3ad59989d5280cdcec4b4f6fcc98c45e0ed3045ffc751cf8e64669f74a4"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.5,
+  "medianTokens": 20689.5,
+  "runsPerCase": 3,
+  "cases": {
+    "anthropic-watch.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "anthropic-watch.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}

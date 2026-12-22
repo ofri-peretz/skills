@@ -1,8 +1,9 @@
-// Static gates for every skill (spec R2, R3). `node scripts/check-skills.mjs [root] [--base <ref>]`
+// Static gates for every skill (spec R2, R3, R5). `node scripts/check-skills.mjs [root] [--base <ref>]`
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { checkEval } from './eval.mjs';
 import { checkVendored, readVendor } from './vendor.mjs';
 
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
@@ -113,6 +114,7 @@ export function check(root, base) {
   const own = dirs.filter((d) => !vendored.has(d)).flatMap((dir) => {
     const found = checkSkill(dir);
     if (base && !found.length) found.push(...checkBump(root, dir, base));
+    if (!found.length) found.push(...checkEval(root, dir, base));
     return found.map((f) => `${relative(root, dir)}: ${f}`);
   });
   return [...own, ...checkVendored(root)];

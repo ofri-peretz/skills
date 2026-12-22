@@ -1,0 +1,22 @@
+{
+  "skill": "morning-briefing",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "c5a547e2eda603afd91d767b800fdc5771384d19ea33ebfb1c9290bf09316654",
+    "cases": "2a917ecb1703766f5f637b7ed5507555827e9b9cc0021969c21123cf3df80312"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.5,
+  "medianTokens": 20340,
+  "runsPerCase": 3,
+  "cases": {
+    "morning-briefing.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "morning-briefing.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}

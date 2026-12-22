@@ -1,0 +1,22 @@
+{
+  "skill": "pr-review",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "883cf04235814bf783e55c8aaf64dabf7d8520ddcbb6a3a09720db6ceed7ce19",
+    "cases": "bbb8918d5e39dab198a5861c65154354f73ec8b4c6e04bc66b8c0a92537d1744"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.5,
+  "medianTokens": 13659.5,
+  "runsPerCase": 3,
+  "cases": {
+    "pr-review.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "pr-review.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}
