@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hashes } from '../scripts/eval.mjs';
 
 const scripts = fileURLToPath(new URL('../scripts', import.meta.url));
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
@@ -76,6 +77,9 @@ test('an update takes new text and removes a skill upstream dropped, and leaves 
   ok(vendor(commit()));
   put(skill(root, 'ours'), 'SKILL.md', '---\nname: ours\ndescription: Ours.\nmetadata:\n  version: "1.0.0"\n---\n');
   put(skill(root, 'ours'), 'CHANGELOG.md', '## 1.0.0\n');
+  const evals = join(dirname(dirname(skill(root, 'ours'))), 'evals');
+  put(evals, 'ours/loads/prompt.md', 'Go.\n');
+  put(evals, 'ours.result.json', JSON.stringify({ hash: hashes(skill(root, 'ours')), passRate: 1 }));
   put(up, 'skills/a/one/SKILL.md', '---\nname: one\ndescription: First, again.\n---\n');
   manifest('./skills/a/one');
   ok(vendor(commit()));

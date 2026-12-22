@@ -1,0 +1,22 @@
+{
+  "skill": "harness-audit",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "bad48ea44cf90121a4138132d5fe2c8ee23977d0631d8fb8b8293aadbeee87ea",
+    "cases": "5e8e9d04b20e4b084b86346f00b587c4fde64111ce86c97ae09bec99fbdcf9bd"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.5,
+  "medianTokens": 44046,
+  "runsPerCase": 3,
+  "cases": {
+    "harness-audit.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "harness-audit.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}

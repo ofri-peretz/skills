@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hashes } from '../scripts/eval.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const run = (script, ...args) => spawnSync(process.execPath, [join(repo, 'scripts', script), ...args], { encoding: 'utf8' });
@@ -24,6 +25,7 @@ const gates = {
   mandate: /mandate line/,
   version: /not a semver version/,
   changelog: /CHANGELOG.md starts at 0.9.0, not 1.0.0/,
+  eval: /its eval result is for other SKILL.md text/,
 };
 for (const [gate, reason] of Object.entries(gates)) {
   test(`the ${gate} gate rejects its fixture`, () => {
@@ -44,7 +46,7 @@ test('plugin versions that differ from package.json fail', () => {
   assert.match(r.stderr, /package.json is 0.2.0, plugin.json 0.1.0/);
 });
 
-test('a changed skill needs a higher version', () => {
+test('a changed skill needs a higher version and a new score, not lower than before', () => {
   const dir = mkdtempSync(join(tmpdir(), 'skills-bump-'));
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
   const git = (...args) =>
@@ -67,7 +69,20 @@ test('a changed skill needs a higher version', () => {
 
     writeFileSync(skill, readFileSync(skill, 'utf8').replace('1.0.0', '1.0.1'));
     writeFileSync(log, readFileSync(log, 'utf8').replace('## 1.0.0', '## 1.0.1\n\nOne more line.\n\n## 1.0.0'));
-    assert.equal(check().status, 0, 'bumped');
+    assert.match(check().stderr, /its eval result is for other SKILL.md text/);
+
+    const result = join(dir, 'plugins/demo/evals/sample.result.json');
+    const score = (passRate) =>
+      writeFileSync(result, JSON.stringify({ hash: hashes(join(dir, 'plugins/demo/skills/sample')), passRate }));
+    score(0.9);
+    assert.match(check().stderr, /eval pass rate fell from 1 to 0.9/);
+    score(1);
+    assert.equal(check().status, 0, 'bumped and scored');
+
+    rmSync(result);
+    assert.match(check().stderr, /no eval result/);
+    rmSync(join(dir, 'plugins/demo/evals'), { recursive: true });
+    assert.match(check().stderr, /no eval cases/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

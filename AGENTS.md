@@ -4,7 +4,12 @@
 
 - A skill lives in `plugins/<plugin>/skills/<skill>/`: `SKILL.md` and `CHANGELOG.md`.
 - Changing a skill: raise `metadata.version`, add that version at the top of its `CHANGELOG.md`, and
-  add a changeset (`npm run changeset`) for the plugin.
+  add a changeset (`npm run changeset`) for the plugin. Then `npm run eval -- <skill>`, and commit the
+  result: the check fails when it is missing, older than the skill or its cases, or lower than on
+  `main`.
+- Eval cases are in `plugins/<plugin>/evals/<skill>/`. `loads` and `skips` test when Claude picks the
+  skill up; `task` tests what it does. A skill with `disable-model-invocation` runs only when typed,
+  so its `task` case types the command and it has no `loads` case.
 - Skills listed in `vendor.json` are another author's, byte for byte. To update them:
   `node scripts/vendor.mjs <source> <commit>` and a changeset. To edit or drop one, make it ours
   first, with an eval our version wins.
