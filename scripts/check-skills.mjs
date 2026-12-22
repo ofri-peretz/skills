@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { checkVendored, readVendor } from './vendor.mjs';
 
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const EMPHASIS = /\b(IMPORTANT|CRITICAL|MUST|NEVER|ALWAYS)\b/;
@@ -105,11 +106,16 @@ export function checkBump(root, dir, base) {
 export function check(root, base) {
   const dirs = skillDirs(root);
   if (!dirs.length) return ['no skills found under plugins/*/skills'];
-  return dirs.flatMap((dir) => {
+  // A vendored skill keeps its author's wording and has no version of ours: its bytes are the gate.
+  const vendored = new Set(
+    Object.values(readVendor(root)).flatMap((v) => Object.keys(v.skills).map((n) => join(root, 'plugins', v.plugin, 'skills', n))),
+  );
+  const own = dirs.filter((d) => !vendored.has(d)).flatMap((dir) => {
     const found = checkSkill(dir);
     if (base && !found.length) found.push(...checkBump(root, dir, base));
     return found.map((f) => `${relative(root, dir)}: ${f}`);
   });
+  return [...own, ...checkVendored(root)];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
