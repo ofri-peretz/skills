@@ -1,0 +1,29 @@
+name: release
+
+# Merging the chore(release) PR changes the root version; this makes the matching GitHub release,
+# which is what `npm run sync` carries to the other repos. No new version, nothing to do.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # creates the tag and the release
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Create the release if this version has none
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version package.json)
+          if [ "$version" = 0.0.0 ]; then echo "Nothing released yet."; exit 0; fi
+          tags=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          if grep -qxF "v$version" <<<"$tags"; then echo "v$version is already released."; exit 0; fi
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --generate-notes
