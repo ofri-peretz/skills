@@ -1,0 +1,22 @@
+{
+  "skill": "practice-reconciler",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "2b25a03c09688f6091c303bd770cd86d15ce53b378b40d0f4c80c8bf10f022b1",
+    "cases": "5f5b0354af27708417e3bdbf2fc278ae4dabb533a01aef20d9d6d17d25dc5e5e"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.5,
+  "medianTokens": 14432.5,
+  "runsPerCase": 3,
+  "cases": {
+    "practice-reconciler.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "practice-reconciler.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}
