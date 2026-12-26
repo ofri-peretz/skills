@@ -1,0 +1,26 @@
+{
+  "skill": "mutation-testing",
+  "model": "claude-sonnet-5-6",
+  "hash": {
+    "skill": "1fe8f1602cf718275884a575c30a3cf6f13f778eceb5a1e3d770b979fb6ac4f4",
+    "cases": "21e5cfec7c110e8d16e3d077acad91692675dbaa2ab2298f99086bd75c78f237"
+  },
+  "passRate": 1,
+  "passRateWithout": 0.333,
+  "medianTokens": 14002,
+  "runsPerCase": 3,
+  "cases": {
+    "mutation-testing.loads": {
+      "passRate": 1,
+      "passRateWithout": 0
+    },
+    "mutation-testing.skips": {
+      "passRate": 1,
+      "passRateWithout": 1
+    },
+    "mutation-testing.task": {
+      "passRate": 1,
+      "passRateWithout": 0
+    }
+  }
+}
