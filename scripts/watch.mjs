@@ -103,12 +103,12 @@ async function watch(name, accept) {
   }
   if (!existsSync(state)) throw new Error('no baseline; run it with --accept first');
   const list = changes(JSON.parse(readFileSync(state, 'utf8')), now, source);
-  if (list.length > MAX) throw new Error(`${list.length} changes at once; read them by hand, then run it with --accept`);
   if (!list.length) return 'nothing new';
   const label = `watch:${name}`;
   gh('label', 'create', label, '--force', '--description', `Changes at ${source.repo ?? source.list ?? source.page}`);
   const issues = JSON.parse(gh('issue', 'list', '--label', label, '--state', 'all', '--limit', '1000', '--json', 'number,state,body'));
   const todo = plan(name, source, list, issues);
+  if (todo.length > MAX) throw new Error(`${todo.length} changes at once; read them by hand, then run it with --accept`);
   for (const { number, title, body } of todo) {
     if (number) gh('issue', 'edit', String(number), '--title', title, '--body', body);
     else gh('issue', 'create', '--label', label, '--title', title, '--body', body);

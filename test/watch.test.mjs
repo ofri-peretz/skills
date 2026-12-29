@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { articles, changes, link, pageText, plan, SOURCES, treeItems } from '../scripts/watch.mjs';
 
@@ -45,4 +49,52 @@ test('a version is filed once, and an open issue follows the newest version', ()
   for (const state of ['OPEN', 'CLOSED']) assert.deepEqual(plan('superpowers', source, change('v2'), [{ number: 7, state, body: first.body }]), []);
   assert.equal(plan('superpowers', source, change('v3'), [{ number: 7, state: 'OPEN', body: first.body }])[0].number, 7);
   assert.equal(plan('superpowers', source, change('v3'), [{ number: 7, state: 'CLOSED', body: first.body }])[0].number, undefined);
+});
+
+// Run the CLI with an empty baseline. The stand-in for gh reports issue writes on stderr.
+function watch(t, filed, pending) {
+  const dir = mkdtempSync(join(tmpdir(), 'watch-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, 'scripts'));
+  mkdirSync(join(dir, 'watch-state'));
+  copyFileSync(new URL('../scripts/watch.mjs', import.meta.url), join(dir, 'scripts/watch.mjs'));
+  writeFileSync(join(dir, 'watch-state/spec-kit.json'), '{}');
+  const tree = Array.from({ length: filed + pending }, (_, i) => ({ path: `templates/${i}`, type: 'blob', sha: 'v1' }));
+  const issues = tree.slice(0, filed).map(({ path }, i) => ({
+    number: i + 1,
+    state: i % 2 ? 'OPEN' : 'CLOSED',
+    body: `<!-- watch spec-kit ${path} v1 -->`,
+  }));
+  writeFileSync(
+    join(dir, 'gh'),
+    `#!${process.execPath}
+const [command, action] = process.argv.slice(2);
+if (command === 'api') console.log(process.env.TREE);
+else if (command === 'issue' && action === 'list') console.log(process.env.ISSUES);
+else if (command === 'issue') console.error(action);
+`,
+    { mode: 0o755 },
+  );
+  const env = { PATH: dir, TREE: JSON.stringify({ tree }), ISSUES: JSON.stringify(issues) };
+  return spawnSync(process.execPath, ['scripts/watch.mjs', 'spec-kit'], { cwd: dir, env, encoding: 'utf8' });
+}
+
+test('changes that were already filed do not count towards the limit', (t) => {
+  const r = watch(t, 26, 0);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout.trim(), 'spec-kit: 26 changes, 0 filed');
+  assert.equal(r.stderr, '');
+});
+
+test('a new change is still filed after 26 changes with issues', (t) => {
+  const r = watch(t, 26, 1);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout.trim(), 'spec-kit: 27 changes, 1 filed');
+  assert.equal(r.stderr.trim(), 'create');
+});
+
+test('more than 25 pending changes stop the run before any issue is written', (t) => {
+  const r = watch(t, 0, 26);
+  assert.equal(r.status, 1);
+  assert.equal(r.stderr.trim(), 'spec-kit: 26 changes at once; read them by hand, then run it with --accept');
 });
