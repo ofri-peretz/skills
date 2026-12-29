@@ -7,6 +7,8 @@ import { promisify } from 'node:util';
 
 const AT_ONCE = 3; // repos read at the same time; a rate-limit warning followed a run at 6
 const REVIEWER = /claude.*review|review.*claude/i;
+// Branches a workflow or a sync opens its PRs from: they merge themselves, so they say nothing about pace.
+const GENERATED = /^(automated\/|changeset-release\/|dependabot\/|chore\/skills-sync$)/;
 
 /** Nearest-rank percentile; null for no values. */
 export function percentile(values, p) {
@@ -17,7 +19,7 @@ export function percentile(values, p) {
 const between = (a, b, unit) => (new Date(b) - new Date(a)) / unit;
 
 export function mergeStats(prs) {
-  const own = prs.filter((p) => !/^chore\(release\)/.test(p.title));
+  const own = prs.filter((p) => !/^chore\(release\)/.test(p.title) && !GENERATED.test(p.headRefName));
   const min = own.map((p) => between(p.createdAt, p.mergedAt, 60_000));
   return { prs: own.length, p50: percentile(min, 0.5), p90: percentile(min, 0.9) };
 }
@@ -46,7 +48,7 @@ async function measure(repo, since) {
   // First, because it fails for a repo that cannot be read; the search below just finds nothing.
   const { workflows } = await gh('api', `repos/${repo}/actions/workflows?per_page=100`);
   const merged = mergeStats(
-    await gh('pr', 'list', '-R', repo, '--state', 'merged', '--search', `merged:>=${since.slice(0, 10)}`, '--limit', '200', '--json', 'title,createdAt,mergedAt'),
+    await gh('pr', 'list', '-R', repo, '--state', 'merged', '--search', `merged:>=${since.slice(0, 10)}`, '--limit', '200', '--json', 'title,headRefName,createdAt,mergedAt'),
   );
   if (!merged.prs) return null;
   const reviewer = workflows.find((w) => w.state === 'active' && REVIEWER.test(`${w.name} ${w.path}`));

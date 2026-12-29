@@ -21,6 +21,12 @@ test('merge time leaves out release PRs', () => {
   assert.deepEqual(mergeStats([pr('fix(a): b', 10), pr('chore(release): v1', 900), pr('feat(a): c', 30)]), { prs: 2, p50: 10, p90: 30 });
 });
 
+test('merge time leaves out PRs a workflow opens from its own fixed branch', () => {
+  const pr = (headRefName, min) => ({ title: 'chore(docs): sync', headRefName, createdAt: '2026-01-01T00:00:00Z', mergedAt: new Date(Date.UTC(2026, 0, 1, 0, min)).toISOString() });
+  const generated = ['chore/skills-sync', 'automated/docs-data-sync', 'changeset-release/main'].map((b) => pr(b, 3));
+  assert.deepEqual(mergeStats([pr('fix/b', 100), pr('feat/automated/x', 100), ...generated]), { prs: 2, p50: 100, p90: 100 });
+});
+
 test('a skipped or cancelled review has no duration', () => {
   const run = (conclusion, s) => ({ conclusion, run_started_at: '2026-01-01T00:00:00Z', updated_at: new Date(Date.UTC(2026, 0, 1, 0, 0, s)).toISOString() });
   assert.deepEqual(reviewStats([run('success', 200), run('skipped', 1), run('cancelled', 5), run('failure', 400), run(null, 3)]), {

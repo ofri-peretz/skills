@@ -4,7 +4,7 @@ description: Daily pass that compares new agent practices with what ran in our r
 disable-model-invocation: true
 argument-hint: "[days to look back, default 1] [log file]"
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 Outside practices are one side, what our repos ran is the other. Close the most expensive gap
@@ -27,7 +27,7 @@ run's PR. If a PR from an earlier run is still open, finish that one and open no
 ## 2. What ran
 
 `node <this skill's folder>/scripts/pace.mjs --days 7 <owner>...` prints, per repo with merges:
-time from open to merge, and the AI reviewer's run time, failures and cancellations.
+time from open to merge without generated PRs, and the AI reviewer's run time, failures and cancellations.
 Append its rows with today's date to the pace file beside the log, and compare each median with the
 row from 7 days ago. One that rose comes first: find the change that did it.
 Otherwise take the repo where merged PRs times median is largest, and split its time on 5 median
@@ -84,5 +84,6 @@ researched again.
 ## Gotchas
 
 - A median over fewer than 5 PRs is an anecdote. Say how many.
+- A review that ends in seconds reviewed nothing (no token, say). Read its job before calling it faster.
 - Open-to-merge includes nights and PRs waiting for a person. Compare a repo with itself.
 - A run marked `cancelled` was usually replaced by a newer push, not broken.
