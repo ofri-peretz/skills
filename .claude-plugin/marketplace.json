@@ -10,14 +10,14 @@
       "name": "ai-sdlc",
       "source": "./plugins/ai-sdlc",
       "description": "Plan, build and review changes through committed files, with a person at the spec and deploy gates.",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "category": "productivity"
     },
     {
       "name": "craft",
       "source": "./plugins/craft",
       "description": "Everyday engineering skills: Matt Pocock's set, copied unchanged from github.com/mattpocock/skills.",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "category": "productivity"
     }
   ]
